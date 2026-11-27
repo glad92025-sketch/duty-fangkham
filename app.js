@@ -783,7 +783,7 @@ function toThaiNum(num) {
 // Helper คืนค่าสตริงวันที่มาตรฐาน YYYY-MM-DD
 function getDateStr(day) {
     const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const m = String(((typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10) + 1).padStart(2, '0');
+    const m = String(((typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11) + 1).padStart(2, '0');
     const d = String(day).padStart(2, '0');
     return `${y}-${m}-${d}`;
 }
@@ -792,7 +792,7 @@ function getDateStr(day) {
 function getRealTodayDay() {
     const now = new Date();
     const selYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const selMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10;
+    const selMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
     const daysInMonth = new Date(selYear, selMonth + 1, 0).getDate();
     if (now.getFullYear() === selYear && now.getMonth() === selMonth) {
         return Math.min(Math.max(now.getDate(), 1), daysInMonth);
@@ -802,7 +802,7 @@ function getRealTodayDay() {
 
 function getThaiDateLabel(day, formal = false) {
     const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const m = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10;
+    const m = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
     const d = new Date(y, m, day);
     const dayName = THAI_DAY_NAMES[d.getDay()];
     const mName = THAI_MONTH_NAMES[m];
@@ -1858,7 +1858,7 @@ function renderCalendar() {
     grid.innerHTML = '';
 
     const targetYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10;
+    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
 
     // 1. อัปเดต Dropdown และหัวข้อปฏิทิน
     const selectMonthEl = document.getElementById('calendar-select-month');
@@ -1885,7 +1885,8 @@ function renderCalendar() {
     const emptySlots = firstDayDate.getDay();
     for (let i = 0; i < emptySlots; i++) {
         const emptyCell = document.createElement('div');
-        emptyCell.className = 'min-h-[105px] rounded-2xl bg-slate-50/50 border border-dashed border-slate-200 p-2 hidden sm:block';
+        emptyCell.className = 'min-h-[110px] rounded-2xl bg-slate-50/60 border border-dashed border-slate-200/80 p-2 flex items-center justify-center text-slate-300 text-xs select-none';
+        emptyCell.innerHTML = '<span class="text-slate-200">•</span>';
         grid.appendChild(emptyCell);
     }
 
@@ -1893,23 +1894,25 @@ function renderCalendar() {
     const isCurrentRealMonth = (now.getFullYear() === targetYear && now.getMonth() === targetMonth);
     const curDay = isCurrentRealMonth ? (appState.currentSystemDay || getRealTodayDay()) : -1;
 
-    // 3. เรนเดอร์การ์ดวันที่ 1 ถึงสิ้นเดือน
+    // 3. เรนเดอร์การ์ดวันที่ 1 ถึงสิ้นเดือน (Grid View)
     appState.schedules.forEach(item => {
         const cell = document.createElement('div');
         const isToday = isCurrentRealMonth && (item.day === curDay);
         const isTomorrow = isCurrentRealMonth && (item.day === (curDay + 1));
 
-        let borderClass = 'border-slate-200';
+        let borderClass = item.isHoliday ? 'border-amber-200/80' : 'border-slate-200/80';
         let bgClass = item.isHoliday ? 'bg-amber-50/20' : 'bg-white';
+        let shadowClass = 'shadow-2xs';
 
         if (isToday) {
-            borderClass = 'border-2 border-emerald-500 shadow-md ring-2 ring-emerald-200';
-            bgClass = 'bg-emerald-50/30';
+            borderClass = 'border-2 border-emerald-500 shadow-md ring-2 ring-emerald-200/80';
+            bgClass = 'bg-emerald-50/40';
         } else if (isTomorrow) {
-            borderClass = 'border-2 border-amber-400 shadow-xs';
+            borderClass = 'border-2 border-amber-400/90 shadow-xs';
+            bgClass = 'bg-amber-50/30';
         }
 
-        cell.className = `min-h-[105px] rounded-2xl border ${borderClass} ${bgClass} p-2 flex flex-col justify-between transition hover:shadow-md cursor-pointer`;
+        cell.className = `min-h-[115px] rounded-2xl border ${borderClass} ${bgClass} ${shadowClass} p-2 flex flex-col justify-between transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer`;
         cell.onclick = () => showDayDetail(item.day);
 
         let dayDutyHtml = '';
@@ -1918,52 +1921,174 @@ function renderCalendar() {
                 return name.replace(/^(นางสาว|นาง|นาย)/, '').trim().split(' ')[0];
             }).join(', ');
             dayDutyHtml = `
-                <div class="mt-1 p-1 rounded-lg bg-amber-100/90 text-amber-950 text-[10px] leading-tight border border-amber-200">
-                    <span class="font-bold">☀️ กลางวัน:</span> ${shortNames}
+                <div class="mt-1.5 p-1.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 text-amber-950 text-[10.5px] leading-tight border border-amber-200/90 shadow-2xs">
+                    <div class="font-bold text-amber-800 flex items-center gap-1 mb-0.5">
+                        <span>☀️</span><span>กลางวัน</span>
+                    </div>
+                    <div class="font-medium text-slate-800 line-clamp-2">${shortNames}</div>
                 </div>
             `;
         }
 
         const nightStaffShort = item.nightDuty.staff[0].replace(/^(จ\.ส\.ท\.|จ\.ส\.อ\.|จ่าเอก|นาย)/, '').trim().split(' ')[0];
         const nightDutyHtml = `
-            <div class="mt-1 p-1 rounded-lg bg-slate-900 text-white text-[10px] leading-tight">
-                <span class="font-bold text-amber-300">🌙 ค่ำ:</span> ${nightStaffShort}
+            <div class="mt-1.5 p-1.5 rounded-xl bg-slate-900 text-white text-[10.5px] leading-tight shadow-2xs">
+                <div class="font-bold text-amber-300 flex items-center gap-1 mb-0.5">
+                    <span>🌙</span><span>กลางคืน</span>
+                </div>
+                <div class="font-medium text-slate-100 truncate">${nightStaffShort}</div>
             </div>
         `;
 
         let customTagHtml = '';
         if (item.isCustomized) {
-            customTagHtml = '<span class="text-[9px] px-1 py-0.2 rounded bg-purple-100 text-purple-700 font-bold ml-1" title="มีการปรับปรุงเวร">✏️ ปรับแก้</span>';
+            customTagHtml = '<span class="text-[9px] px-1.5 py-0.2 rounded-md bg-purple-100 text-purple-700 font-bold ml-1 border border-purple-200" title="มีการปรับปรุงเวร">✏️ แก้</span>';
         }
+
+        const isWeekendDay = (item.dayOfWeek === 0 || item.dayOfWeek === 6);
+        const dayNumColor = isToday ? 'text-white' : (isWeekendDay || item.isHoliday ? 'text-rose-600' : 'text-slate-800');
+        const dayBadgeBg = isToday ? 'bg-emerald-600 px-2 py-0.5 rounded-full shadow-xs' : '';
 
         cell.innerHTML = `
             <div>
-                <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center pb-1 border-b border-slate-100/80">
                     <div class="flex items-center">
-                        <span class="text-xs font-bold ${item.dayOfWeek === 0 || item.dayOfWeek === 6 ? 'text-rose-600' : 'text-slate-800'} ${isToday ? 'px-1.5 py-0.5 rounded-full bg-emerald-600 text-white' : ''}">
-                            ${item.day} ${isToday ? '(วันนี้)' : ''}
+                        <span class="text-xs font-black ${dayNumColor} ${dayBadgeBg}">
+                            ${item.day} ${isToday ? 'วันนี้' : ''}
                         </span>
                         ${customTagHtml}
                     </div>
-                    ${item.isHoliday ? '<span class="text-[9px] px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-bold">หยุด</span>' : ''}
+                    ${item.isHoliday ? '<span class="text-[9px] px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 font-extrabold border border-rose-200/80">หยุด</span>' : ''}
                 </div>
                 ${dayDutyHtml}
                 ${nightDutyHtml}
             </div>
-            <div class="text-[9px] text-slate-400 mt-1 truncate">
-                ตรวจ: ${item.dayDuty ? item.dayDuty.inspector.split(' ')[0] : item.nightDuty.inspector.split(' ')[0]}
+            <div class="text-[9.5px] text-slate-400 mt-1.5 pt-1 border-t border-slate-100 flex items-center justify-between truncate">
+                <span class="truncate">👮 ตรวจ: ${item.dayDuty ? item.dayDuty.inspector.split(' ')[0] : item.nightDuty.inspector.split(' ')[0]}</span>
+                <span class="text-slate-300 text-[10px]">›</span>
             </div>
         `;
 
         grid.appendChild(cell);
     });
+
+    // 4. เรนเดอร์ List View สำหรับหน้าจอสมาร์ทโฟน
+    renderCalendarListView();
 }
 
-// -------------------------------------------------------------
-// ฟังก์ชันเปลี่ยนเดือน/ปี สำหรับปฏิทินเวรยาม (Calendar Navigation)
-// -------------------------------------------------------------
+function renderCalendarListView() {
+    const listContainer = document.getElementById('calendar-list-view');
+    if (!listContainer) return;
+
+    listContainer.innerHTML = '';
+    const now = new Date();
+    const targetYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
+    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
+    const isCurrentRealMonth = (now.getFullYear() === targetYear && now.getMonth() === targetMonth);
+    const curDay = isCurrentRealMonth ? (appState.currentSystemDay || getRealTodayDay()) : -1;
+
+    appState.schedules.forEach(item => {
+        const isToday = isCurrentRealMonth && (item.day === curDay);
+        const card = document.createElement('div');
+
+        let borderClass = item.isHoliday ? 'border-amber-200/80' : 'border-slate-200/80';
+        let bgClass = item.isHoliday ? 'bg-amber-50/20' : 'bg-white';
+        if (isToday) {
+            borderClass = 'border-2 border-emerald-500 shadow-md ring-2 ring-emerald-200/60';
+            bgClass = 'bg-emerald-50/30';
+        }
+
+        const isWeekendDay = (item.dayOfWeek === 0 || item.dayOfWeek === 6);
+        const dayOfWeekName = THAI_DAY_NAMES[item.dayOfWeek];
+        const dayNameColor = (isWeekendDay || item.isHoliday) ? 'text-rose-600' : 'text-slate-600';
+
+        let dayDutyContent = `
+            <div class="text-xs text-slate-400 italic py-2 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200 flex items-center gap-1.5">
+                <span class="text-slate-300">☀️</span> วันทำการปกติ (ไม่มีเวรยามกะกลางวัน)
+            </div>
+        `;
+        if (item.dayDuty) {
+            dayDutyContent = `
+                <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs shadow-2xs">
+                    <div class="flex items-center justify-between font-bold text-amber-900 mb-1.5">
+                        <span class="flex items-center gap-1 text-amber-800">☀️ กะกลางวัน (๐๘.๐๐ - ๑๖.๓๐ น.)</span>
+                        <span class="text-[10px] font-semibold text-amber-700 bg-amber-100/90 px-2 py-0.5 rounded-full border border-amber-300/60">👮 ตรวจ: ${item.dayDuty.inspector}</span>
+                    </div>
+                    <div class="font-semibold text-slate-800">${item.dayDuty.staff.join(', ')}</div>
+                </div>
+            `;
+        }
+
+        const nightDutyContent = `
+            <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-white text-xs shadow-2xs">
+                <div class="flex items-center justify-between font-bold text-amber-300 mb-1.5">
+                    <span class="flex items-center gap-1">🌙 กะกลางคืน (๑๖.๓๐ - ๐๘.๐๐ น.)</span>
+                    <span class="text-[10px] font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-full border border-slate-700">👮 ตรวจ: ${item.nightDuty.inspector}</span>
+                </div>
+                <div class="font-semibold text-white">${item.nightDuty.staff.join(', ')}</div>
+            </div>
+        `;
+
+        card.className = `p-4 rounded-3xl border ${borderClass} ${bgClass} shadow-xs transition hover:shadow-md cursor-pointer space-y-3`;
+        card.onclick = () => showDayDetail(item.day);
+
+        card.innerHTML = `
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div class="flex items-center space-x-2.5">
+                    <span class="w-8 h-8 rounded-2xl ${isToday ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-800'} flex items-center justify-center text-sm font-black">
+                        ${item.day}
+                    </span>
+                    <div>
+                        <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span>วัน${dayOfWeekName}ที่ ${toThaiNum(item.day)} ${THAI_MONTH_NAMES[targetMonth]}</span>
+                            ${isToday ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">วันนี้</span>' : ''}
+                            ${item.isCustomized ? '<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-700 font-bold border border-purple-200">ปรับแก้</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    ${item.isHoliday ? '<span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">วันหยุดราชการ</span>' : '<span class="text-xs text-slate-400">วันทำการปกติ</span>'}
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${dayDutyContent}
+                ${nightDutyContent}
+            </div>
+        `;
+
+        listContainer.appendChild(card);
+    });
+}
+
+function switchCalendarView(mode) {
+    const gridWrap = document.getElementById('calendar-grid-wrapper');
+    const listWrap = document.getElementById('calendar-list-view');
+    const btnGrid = document.getElementById('btn-view-grid');
+    const btnList = document.getElementById('btn-view-list');
+
+    if (mode === 'list') {
+        if (gridWrap) gridWrap.classList.add('hidden');
+        if (listWrap) listWrap.classList.remove('hidden');
+        if (btnGrid) {
+            btnGrid.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center space-x-1.5 transition cursor-pointer';
+        }
+        if (btnList) {
+            btnList.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs flex items-center space-x-1.5 transition cursor-pointer';
+        }
+    } else {
+        if (gridWrap) gridWrap.classList.remove('hidden');
+        if (listWrap) listWrap.classList.add('hidden');
+        if (btnGrid) {
+            btnGrid.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs flex items-center space-x-1.5 transition cursor-pointer';
+        }
+        if (btnList) {
+            btnList.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center space-x-1.5 transition cursor-pointer';
+        }
+    }
+}
+
 function navigateMonth(direction) {
-    let curMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10;
+    let curMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
     let curYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
 
     curMonth += direction;
@@ -2063,7 +2188,7 @@ function openDayDetailModal(day) {
     const nightContentEl = document.getElementById('day-detail-night-content');
 
     const dayName = THAI_DAY_NAMES[sched.dayOfWeek];
-    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 10;
+    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
     const targetYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
     const mName = THAI_MONTH_NAMES[targetMonth];
     const yThai = targetYear + 543;
