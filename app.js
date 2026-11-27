@@ -182,51 +182,63 @@ const INITIAL_SYSTEM_USERS = [
     { id: 'exec', username: 'palad', defaultPass: '1234', name: 'ปลัด อบต.ฝางคำ', position: 'ปลัด อบต.ฝางคำ', role: 'executive', roleName: 'ผู้บริหาร (Executive)', category: 'admin', dept: 'ผู้บริหาร อบต.ฝางคำ', gender: 'male', phone: '081-999-8877', dutyDays: 'อนุมัติคำสั่งราชการ', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
 
     // 2. ผู้ตรวจเวรยาม (4 ท่าน)
-    { id: 'insp_1', username: 'chanchai', defaultPass: '1234', name: 'นายชาญชัย อักโข', position: 'หัวหน้าสำนักปลัด', role: 'inspector', roleName: 'ผู้ตรวจเวร / หัวหน้าสำนักปลัด', category: 'inspector', dept: 'สำนักปลัด', gender: 'male', phone: '089-111-2233', dutyDays: 'ตรวจเวรกลางคืนวันที่ 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 พ.ย.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
-    { id: 'insp_2', username: 'wuttisak', defaultPass: '1234', name: 'นายวุฒิศักดิ์ บุตรสิงห์', position: 'ผู้อำนวยการกองช่าง', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองช่าง', category: 'inspector', dept: 'กองช่าง', gender: 'male', phone: '084-222-3344', dutyDays: 'ตรวจเวรกลางคืนวันที่ 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29 พ.ย.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
-    { id: 'insp_3', username: 'vasana', defaultPass: '1234', name: 'นางวาสนา สินทรัพย์', position: 'ผู้อำนวยการกองคลัง', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองคลัง', category: 'inspector', dept: 'กองคลัง', gender: 'female', phone: '086-333-4455', dutyDays: 'ตรวจเวรกลางวันวันที่ 1, 8, 15, 21, 28 พ.ย.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
-    { id: 'insp_4', username: 'arunrat', defaultPass: '1234', name: 'นางอรุณรัตน์ บุญกอ', position: 'ผู้อำนวยการกองการศึกษา', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองการศึกษา', category: 'inspector', dept: 'กองการศึกษา', gender: 'female', phone: '087-444-5566', dutyDays: 'ตรวจเวรกลางวันวันที่ 7, 14, 22, 29 พ.ย.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
+    { id: 'insp_1', username: 'chanchai', defaultPass: '1234', name: 'นายชาญชัย อักโข', position: 'หัวหน้าสำนักปลัด', role: 'inspector', roleName: 'ผู้ตรวจเวร / หัวหน้าสำนักปลัด', category: 'inspector', dept: 'สำนักปลัด', gender: 'male', phone: '089-111-2233', dutyDays: 'ตรวจเวรกลางคืนวันที่ 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
+    { id: 'insp_2', username: 'wuttisak', defaultPass: '1234', name: 'นายวุฒิศักดิ์ บุตรสิงห์', position: 'ผู้อำนวยการกองช่าง', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองช่าง', category: 'inspector', dept: 'กองช่าง', gender: 'male', phone: '084-222-3344', dutyDays: 'ตรวจเวรกลางคืนวันที่ 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
+    { id: 'insp_3', username: 'vasana', defaultPass: '1234', name: 'นางวาสนา สินทรัพย์', position: 'ผู้อำนวยการกองคลัง', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองคลัง', category: 'inspector', dept: 'กองคลัง', gender: 'female', phone: '086-333-4455', dutyDays: 'ตรวจเวรกลางวันวันที่ 5, 6, 10, 13, 19, 26, 31 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
+    { id: 'insp_4', username: 'arunrat', defaultPass: '1234', name: 'นางอรุณรัตน์ บุญกอ', position: 'ผู้อำนวยการกองการศึกษา', role: 'inspector', roleName: 'ผู้ตรวจเวร / ผอ.กองการศึกษา', category: 'inspector', dept: 'กองการศึกษา', gender: 'female', phone: '087-444-5566', dutyDays: 'ตรวจเวรกลางวันวันที่ 7, 12, 20, 27 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
 
-    // 3. ผู้อยู่เวรยามกะกลางคืน (ชาย - 14 ท่าน ตามคำสั่ง พ.ย. 2569)
-    { id: 'night_1', username: 'manit', defaultPass: '1234', name: 'จ.ส.ท.มานิต ทองดวง', position: 'เจ้าพนักงานป้องกันและบรรเทาสาธารณภัย', role: 'staff', roleName: 'เจ้าพนักงานป้องกันฯ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0001', dutyDays: 'วันที่ 12, 26 พ.ย.', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_2', username: 'kiattiphon', defaultPass: '1234', name: 'จ.ส.อ.เกียรติพล หาทรัพย์', position: 'นายช่างโยธาชำนาญงาน', role: 'staff', roleName: 'นายช่างโยธาชำนาญงาน', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0002', dutyDays: 'วันที่ 13, 27 พ.ย.', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_3', username: 'singha', defaultPass: '1234', name: 'นายสิงหา ชุมชัย', position: 'เจ้าพนักงานธุรการ', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0003', dutyDays: 'วันที่ 14, 28 พ.ย.', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_4', username: 'thosapol', defaultPass: '1234', name: 'นายทศพล โลมรัตน์', position: 'นายช่างไฟฟ้า', role: 'staff', roleName: 'นายช่างไฟฟ้า', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0004', dutyDays: 'วันที่ 1, 15, 29 พ.ย.', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_5', username: 'veerawat', defaultPass: '1234', name: 'นายวีระวัฒน์ จันทรคล', position: 'เจ้าพนักงานเทศกิจ', role: 'staff', roleName: 'เจ้าพนักงานเทศกิจ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0005', dutyDays: 'วันที่ 2, 16, 30 พ.ย.', avatar: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_6', username: 'kiattisak', defaultPass: '1234', name: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', position: 'เจ้าพนักงานป้องกันและบรรเทาสาธารณภัย', role: 'staff', roleName: 'เจ้าพนักงานป้องกันฯ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0006', dutyDays: 'วันที่ 3, 17 พ.ย.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_7', username: 'suphamongkol', defaultPass: '1234', name: 'นายศุภมงคล ธรรมพิทักษ์', position: 'นายช่างเครื่องกล', role: 'staff', roleName: 'นายช่างเครื่องกล', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0007', dutyDays: 'วันที่ 4, 18 พ.ย.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_8', username: 'anuchit', defaultPass: '1234', name: 'นายอนุชิต ดวงเนตร', position: 'นักวิชาการเงินและบัญชี', role: 'staff', roleName: 'นักวิชาการเงินและบัญชี', category: 'night', dept: 'กองคลัง', gender: 'male', phone: '081-101-0008', dutyDays: 'วันที่ 5, 19 พ.ย.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_9', username: 'autthachai', defaultPass: '1234', name: 'นายอรรถชัย สุทธิรัตน์', position: 'นิติกรปฏิบัติการ', role: 'staff', roleName: 'นิติกรปฏิบัติการ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0009', dutyDays: 'วันที่ 6, 20 พ.ย.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_10', username: 'wuttichart', defaultPass: '1234', name: 'นายวุฒิชาติ เชื้อโชติ', position: 'นายช่างสำรวจ', role: 'staff', roleName: 'นายช่างสำรวจ', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0010', dutyDays: 'วันที่ 7, 21 พ.ย.', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_11', username: 'klahan', defaultPass: '1234', name: 'นายกล้าหาญ พรพรม', position: 'พนักงานขับรถยนต์', role: 'staff', roleName: 'พนักงานขับรถยนต์', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0011', dutyDays: 'วันที่ 8, 22 พ.ย.', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_12', username: 'chaisit', defaultPass: '1234', name: 'นายชัยสิทธิ์ วงษ์วิชัย', position: 'นายช่างโยธา', role: 'staff', roleName: 'นายช่างโยธา', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0012', dutyDays: 'วันที่ 9, 23 พ.ย.', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_13', username: 'wittaya', defaultPass: '1234', name: 'นายวิทยา ฝางคำ', position: 'เจ้าพนักงานพัฒนาชุมชน', role: 'staff', roleName: 'เจ้าพนักงานพัฒนาชุมชน', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0013', dutyDays: 'วันที่ 10, 24 พ.ย.', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
-    { id: 'night_14', username: 'wattrajira', defaultPass: '1234', name: 'นายวัตรจิระ ใสขาว', position: 'ผู้ช่วยนายช่างโยธา', role: 'staff', roleName: 'ผู้ช่วยนายช่างโยธา', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0014', dutyDays: 'วันที่ 11, 25 พ.ย.', avatar: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    // 3. ผู้อยู่เวรยามกะกลางคืน (ชาย - 14 ท่าน ตามคำสั่ง ธ.ค. 2569)
+    { id: 'night_1', username: 'manit', defaultPass: '1234', name: 'จ.ส.ท.มานิต ทองดวง', position: 'เจ้าพนักงานป้องกันและบรรเทาสาธารณภัย', role: 'staff', roleName: 'เจ้าพนักงานป้องกันฯ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0001', dutyDays: 'วันที่ 10, 24 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_2', username: 'kiattiphol', defaultPass: '1234', name: 'จ.ส.อ.เกียรติพล หาทรัพย์', position: 'นายช่างโยธาชำนาญงาน', role: 'staff', roleName: 'นายช่างโยธา', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0002', dutyDays: 'วันที่ 11, 25 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_3', username: 'singha', defaultPass: '1234', name: 'นายสิงหา ชุมชัย', position: 'เจ้าพนักงานธุรการ', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0003', dutyDays: 'วันที่ 12, 26 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_4', username: 'thosapol', defaultPass: '1234', name: 'นายทศพล โลมรัตน์', position: 'นายช่างไฟฟ้า', role: 'staff', roleName: 'นายช่างไฟฟ้า', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0004', dutyDays: 'วันที่ 13, 27 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_5', username: 'veerawat', defaultPass: '1234', name: 'นายวีระวัฒน์ จันทรคล', position: 'เจ้าพนักงานเทศกิจ', role: 'staff', roleName: 'เจ้าพนักงานเทศกิจ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0005', dutyDays: 'วันที่ 14, 28 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_6', username: 'kiattisak', defaultPass: '1234', name: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', position: 'เจ้าพนักงานป้องกันและบรรเทาสาธารณภัย', role: 'staff', roleName: 'เจ้าพนักงานป้องกันฯ', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0006', dutyDays: 'วันที่ 1, 15, 29 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_7', username: 'suphamongkol', defaultPass: '1234', name: 'นายศุภมงคล ธรรมพิทักษ์', position: 'นายช่างเครื่องกล', role: 'staff', roleName: 'นายช่างเครื่องกล', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0007', dutyDays: 'วันที่ 2, 16, 30 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_8', username: 'anuchit', defaultPass: '1234', name: 'นายอนุชิต ดวงเนตร', position: 'นายช่างโยธา', role: 'staff', roleName: 'นายช่างโยธา', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0008', dutyDays: 'วันที่ 3, 17, 31 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_9', username: 'atthachai', defaultPass: '1234', name: 'นายอรรถชัย สุทธิรัตน์', position: 'เจ้าพนักงานธุรการปฏิบัติงาน', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'night', dept: 'กองการศึกษา', gender: 'male', phone: '081-101-0009', dutyDays: 'วันที่ 4, 18 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_10', username: 'wuttichart', defaultPass: '1234', name: 'นายวุฒิชาติ เชื้อโชติ', position: 'พนักงานขับเครื่องจักรกลขนาดเบา', role: 'staff', roleName: 'พนักงานขับเครื่องจักรกลฯ', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0010', dutyDays: 'วันที่ 5, 19 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_11', username: 'klahan', defaultPass: '1234', name: 'นายกล้าหาญ พรพรม', position: 'พนักงานขับรถยนต์', role: 'staff', roleName: 'พนักงานขับรถยนต์', category: 'night', dept: 'สำนักปลัด', gender: 'male', phone: '081-101-0011', dutyDays: 'วันที่ 6, 20 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_12', username: 'chaisit', defaultPass: '1234', name: 'นายชัยสิทธิ์ วงษ์วิชัย', position: 'คนงานทั่วไป', role: 'staff', roleName: 'คนงานทั่วไป', category: 'night', dept: 'กองสาธารณสุข', gender: 'male', phone: '081-101-0012', dutyDays: 'วันที่ 7, 21 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_13', username: 'witthaya', defaultPass: '1234', name: 'นายวิทยา ฝางคำ', position: 'คนงานทั่วไป', role: 'staff', roleName: 'คนงานทั่วไป', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0013', dutyDays: 'วันที่ 8, 22 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
+    { id: 'night_14', username: 'wattrajira', defaultPass: '1234', name: 'นายวัตรจิระ ใสขาว', position: 'ผู้ช่วยนายช่างโยธา', role: 'staff', roleName: 'ผู้ช่วยนายช่างโยธา', category: 'night', dept: 'กองช่าง', gender: 'male', phone: '081-101-0014', dutyDays: 'วันที่ 9, 23 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80', badge: 'bg-slate-900 text-white' },
 
-    // 4. ผู้อยู่เวรยามกะกลางวัน (หญิง - 11 ท่าน ตามคำสั่ง พ.ย. 2569)
-    { id: 'day_1', username: 'amporn', defaultPass: '1234', name: 'นางสาวอำพร ทองสวัสดิ์', position: 'นักวิชาการพัสดุชำนาญการ', role: 'staff', roleName: 'นักวิชาการพัสดุ', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0001', dutyDays: 'วันที่ 1, 21 พ.ย.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_2', username: 'thidalak', defaultPass: '1234', name: 'นางสาวธิดาลักษณ์ โสแก้ว', position: 'เจ้าพนักงานธุรการชำนาญงาน', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0002', dutyDays: 'วันที่ 1, 21 พ.ย.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_3', username: 'tongtaprapha', defaultPass: '1234', name: 'นางต้องตาประภา โพธิ์งาม', position: 'นักสังคมสงเคราะห์ปฏิบัติการ', role: 'staff', roleName: 'นักสังคมสงเคราะห์', category: 'day', dept: 'กองสวัสดิการสังคม', gender: 'female', phone: '082-202-0003', dutyDays: 'วันที่ 1, 21 พ.ย.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_4', username: 'beena', defaultPass: '1234', name: 'นางสาวบีนา เหล็กกล้า', position: 'เจ้าพนักงานจัดเก็บรายได้', role: 'staff', roleName: 'เจ้าพนักงานจัดเก็บรายได้', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0004', dutyDays: 'วันที่ 7, 22 พ.ย.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_5', username: 'paphada', defaultPass: '1234', name: 'นางสาวปภาดา ประดับ', position: 'นักจัดการงานทั่วไปปฏิบัติการ', role: 'staff', roleName: 'นักจัดการงานทั่วไป', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0005', dutyDays: 'วันที่ 7, 22 พ.ย.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_6', username: 'phakapha', defaultPass: '1234', name: 'นางสาวผกาพา มณีจันทร์', position: 'นักวิชาการศึกษาปฏิบัติการ', role: 'staff', roleName: 'นักวิชาการศึกษา', category: 'day', dept: 'กองการศึกษา', gender: 'female', phone: '082-202-0006', dutyDays: 'วันที่ 15 พ.ย.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_7', username: 'sudarat', defaultPass: '1234', name: 'นางสาวสุดารัตน์ ริมทอง', position: 'เจ้าพนักงานการเงินและบัญชี', role: 'staff', roleName: 'เจ้าพนักงานการเงินฯ', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0007', dutyDays: 'วันที่ 15 พ.ย.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_8', username: 'niphaporn', defaultPass: '1234', name: 'นางสาวนิภาพร เที่ยงตรง', position: 'เจ้าพนักงานธุรการ', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0008', dutyDays: 'วันที่ 8, 28 พ.ย.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_9', username: 'nittaya', defaultPass: '1234', name: 'นางสาวนิตยา ชุมชัย', position: 'นักวิชาการสาธารณสุขปฏิบัติการ', role: 'staff', roleName: 'นักวิชาการสาธารณสุข', category: 'day', dept: 'กองสาธารณสุข', gender: 'female', phone: '082-202-0009', dutyDays: 'วันที่ 8, 28 พ.ย.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_10', username: 'ratchanee', defaultPass: '1234', name: 'นางรัชนี สร้อยคำ', position: 'นักวิชาการคลังชำนาญการ', role: 'staff', roleName: 'นักวิชาการคลัง', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0010', dutyDays: 'วันที่ 14, 29 พ.ย.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
-    { id: 'day_11', username: 'massupha', defaultPass: '1234', name: 'นางสาวมาสศุภา ดวงคำ', position: 'นักวิเคราะห์นโยบายและแผน', role: 'staff', roleName: 'นักวิเคราะห์นโยบายฯ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0011', dutyDays: 'วันที่ 14, 29 พ.ย.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' }
+    // 4. ผู้อยู่เวรยามกะกลางวัน (หญิง - 11 ท่าน ตามคำสั่ง ธ.ค. 2569)
+    { id: 'day_1', username: 'amporn', defaultPass: '1234', name: 'นางสาวอำพร ทองสวัสดิ์', position: 'นักวิชาการพัสดุชำนาญการ', role: 'staff', roleName: 'นักวิชาการพัสดุ', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0001', dutyDays: 'วันที่ 6, 19 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_2', username: 'thidalak', defaultPass: '1234', name: 'นางสาวธิตาลักษณ์ โสแก้ว', position: 'เจ้าพนักงานธุรการชำนาญงาน', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0002', dutyDays: 'วันที่ 6, 19 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_3', username: 'tongtaprapha', defaultPass: '1234', name: 'นางต้องตาประภา โพธิ์งาม', position: 'นักสังคมสงเคราะห์ปฏิบัติการ', role: 'staff', roleName: 'นักสังคมสงเคราะห์', category: 'day', dept: 'กองสวัสดิการสังคม', gender: 'female', phone: '082-202-0003', dutyDays: 'วันที่ 6, 19 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_4', username: 'beena', defaultPass: '1234', name: 'นางสาวบีนา เหล็กกล้า', position: 'เจ้าพนักงานจัดเก็บรายได้', role: 'staff', roleName: 'เจ้าพนักงานจัดเก็บรายได้', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0004', dutyDays: 'วันที่ 7, 20 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_5', username: 'paphada', defaultPass: '1234', name: 'นางสาวปภาดา ประดับ', position: 'นักจัดการงานทั่วไปปฏิบัติการ', role: 'staff', roleName: 'นักจัดการงานทั่วไป', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0005', dutyDays: 'วันที่ 7, 20 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_6', username: 'phakapha', defaultPass: '1234', name: 'นางสาวผกาพา มณีจันทร์', position: 'นักวิชาการศึกษาปฏิบัติการ', role: 'staff', roleName: 'นักวิชาการศึกษา', category: 'day', dept: 'กองการศึกษา', gender: 'female', phone: '082-202-0006', dutyDays: 'วันที่ 5, 13, 31 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_7', username: 'sudarat', defaultPass: '1234', name: 'นางสาวสุดารัตน์ ริมทอง', position: 'เจ้าพนักงานการเงินและบัญชี', role: 'staff', roleName: 'เจ้าพนักงานการเงินฯ', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0007', dutyDays: 'วันที่ 5, 13, 31 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_8', username: 'niphaporn', defaultPass: '1234', name: 'นางสาวนิภาพร เที่ยงตรง', position: 'เจ้าพนักงานธุรการ', role: 'staff', roleName: 'เจ้าพนักงานธุรการ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0008', dutyDays: 'วันที่ 10, 26 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_9', username: 'nittaya', defaultPass: '1234', name: 'นางสาวนิตยา ชุมชัย', position: 'นักวิชาการสาธารณสุขปฏิบัติการ', role: 'staff', roleName: 'นักวิชาการสาธารณสุข', category: 'day', dept: 'กองสาธารณสุข', gender: 'female', phone: '082-202-0009', dutyDays: 'วันที่ 10, 26 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_10', username: 'ratchanee', defaultPass: '1234', name: 'นางรัชนี สร้อยคำ', position: 'นักวิชาการคลังชำนาญการ', role: 'staff', roleName: 'นักวิชาการคลัง', category: 'day', dept: 'กองคลัง', gender: 'female', phone: '082-202-0010', dutyDays: 'วันที่ 12, 27 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' },
+    { id: 'day_11', username: 'massupha', defaultPass: '1234', name: 'นางสาวมาสศุภา ดวงคำ', position: 'นักวิเคราะห์นโยบายและแผน', role: 'staff', roleName: 'นักวิเคราะห์นโยบายฯ', category: 'day', dept: 'สำนักปลัด', gender: 'female', phone: '082-202-0011', dutyDays: 'วันที่ 12, 27 ธ.ค.', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80', badge: 'bg-amber-100 text-amber-900' }
 ];
 
 function getSavedSystemUsers() {
     try {
-        let saved = localStorage.getItem('fangkham_system_users_v3');
+        let saved = localStorage.getItem('fangkham_system_users_v4');
+        if (!saved) saved = localStorage.getItem('fangkham_system_users_v3');
         if (!saved) saved = localStorage.getItem('fangkham_system_users_v2');
-        if (!saved) {
-            saved = localStorage.getItem('fangkham_system_users_v1');
-        }
+        if (!saved) saved = localStorage.getItem('fangkham_system_users_v1');
         if (saved) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                if (!localStorage.getItem('fangkham_system_users_v4')) {
+                    const initMap = {};
+                    INITIAL_SYSTEM_USERS.forEach(u => { initMap[u.id] = u; });
+                    parsed.forEach(u => {
+                        if (initMap[u.id]) {
+                            u.dutyDays = initMap[u.id].dutyDays;
+                            u.name = initMap[u.id].name;
+                        }
+                    });
+                    localStorage.setItem('fangkham_system_users_v4', JSON.stringify(parsed));
+                }
+                return parsed;
+            }
         }
     } catch(e) {}
     return JSON.parse(JSON.stringify(INITIAL_SYSTEM_USERS));
@@ -235,6 +247,7 @@ function getSavedSystemUsers() {
 function saveSystemUsers(users) {
     ALL_SYSTEM_USERS = users;
     try {
+        localStorage.setItem('fangkham_system_users_v4', JSON.stringify(users));
         localStorage.setItem('fangkham_system_users_v3', JSON.stringify(users));
         localStorage.setItem('fangkham_system_users_v2', JSON.stringify(users));
         localStorage.setItem('fangkham_system_users_v1', JSON.stringify(users));
@@ -291,6 +304,72 @@ const PRESET_AVATARS = [
     'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80',
     'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80'
 ];
+
+// ข้อมูลตารางเวรตามคำสั่งแต่งตั้งจริง ประจำเดือน ธันวาคม ๒๕๖๙ (อบต.ฝางคำ)
+const ROSTER_DEC_2569 = {
+    day: {
+        5:  { staff: ['นางสาวผกาพา มณีจันทร์', 'นางสาวสุดารัตน์ ริมทอง'], inspector: 'นางวาสนา สินทรัพย์' },
+        6:  { staff: ['นางสาวอำพร ทองสวัสดิ์', 'นางสาวธิตาลักษณ์ โสแก้ว', 'นางต้องตาประภา โพธิ์งาม'], inspector: 'นางวาสนา สินทรัพย์' },
+        7:  { staff: ['นางสาวบีนา เหล็กกล้า', 'นางสาวปภาดา ประดับ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
+        10: { staff: ['นางสาวนิภาพร เที่ยงตรง', 'นางสาวนิตยา ชุมชัย'], inspector: 'นางวาสนา สินทรัพย์' },
+        12: { staff: ['นางรัชนี สร้อยคำ', 'นางสาวมาสศุภา ดวงคำ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
+        13: { staff: ['นางสาวผกาพา มณีจันทร์', 'นางสาวสุดารัตน์ ริมทอง'], inspector: 'นางวาสนา สินทรัพย์' },
+        19: { staff: ['นางสาวอำพร ทองสวัสดิ์', 'นางสาวธิตาลักษณ์ โสแก้ว', 'นางต้องตาประภา โพธิ์งาม'], inspector: 'นางวาสนา สินทรัพย์' },
+        20: { staff: ['นางสาวบีนา เหล็กกล้า', 'นางสาวปภาดา ประดับ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
+        26: { staff: ['นางสาวนิภาพร เที่ยงตรง', 'นางสาวนิตยา ชุมชัย'], inspector: 'นางวาสนา สินทรัพย์' },
+        27: { staff: ['นางรัชนี สร้อยคำ', 'นางสาวมาสศุภา ดวงคำ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
+        31: { staff: ['นางสาวผกาพา มณีจันทร์', 'นางสาวสุดารัตน์ ริมทอง'], inspector: 'นางวาสนา สินทรัพย์' }
+    },
+    night: {
+        1:  { staff: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        2:  { staff: 'นายศุภมงคล ธรรมพิทักษ์', inspector: 'นายชาญชัย อักโข' },
+        3:  { staff: 'นายอนุชิต ดวงเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        4:  { staff: 'นายอรรถชัย สุทธิรัตน์', inspector: 'นายชาญชัย อักโข' },
+        5:  { staff: 'นายวุฒิชาติ เชื้อโชติ', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        6:  { staff: 'นายกล้าหาญ พรพรม', inspector: 'นายชาญชัย อักโข' },
+        7:  { staff: 'นายชัยสิทธิ์ วงษ์วิชัย', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        8:  { staff: 'นายวิทยา ฝางคำ', inspector: 'นายชาญชัย อักโข' },
+        9:  { staff: 'นายวัตรจิระ ใสขาว', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        10: { staff: 'จ.ส.ท.มานิต ทองดวง', inspector: 'นายชาญชัย อักโข' },
+        11: { staff: 'จ.ส.อ.เกียรติพล หาทรัพย์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        12: { staff: 'นายสิงหา ชุมชัย', inspector: 'นายชาญชัย อักโข' },
+        13: { staff: 'นายทศพล โลมรัตน์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        14: { staff: 'นายวีระวัฒน์ จันทรคล', inspector: 'นายชาญชัย อักโข' },
+        15: { staff: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        16: { staff: 'นายศุภมงคล ธรรมพิทักษ์', inspector: 'นายชาญชัย อักโข' },
+        17: { staff: 'นายอนุชิต ดวงเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        18: { staff: 'นายอรรถชัย สุทธิรัตน์', inspector: 'นายชาญชัย อักโข' },
+        19: { staff: 'นายวุฒิชาติ เชื้อโชติ', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        20: { staff: 'นายกล้าหาญ พรพรม', inspector: 'นายชาญชัย อักโข' },
+        21: { staff: 'นายชัยสิทธิ์ วงษ์วิชัย', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        22: { staff: 'นายวิทยา ฝางคำ', inspector: 'นายชาญชัย อักโข' },
+        23: { staff: 'นายวัตรจิระ ใสขาว', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        24: { staff: 'จ.ส.ท.มานิต ทองดวง', inspector: 'นายชาญชัย อักโข' },
+        25: { staff: 'จ.ส.อ.เกียรติพล หาทรัพย์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        26: { staff: 'นายสิงหา ชุมชัย', inspector: 'นายชาญชัย อักโข' },
+        27: { staff: 'นายทศพล โลมรัตน์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        28: { staff: 'นายวีระวัฒน์ จันทรคล', inspector: 'นายชาญชัย อักโข' },
+        29: { staff: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        30: { staff: 'นายศุภมงคล ธรรมพิทักษ์', inspector: 'นายชาญชัย อักโข' },
+        31: { staff: 'นายอนุชิต ดวงเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' }
+    },
+    nightCycle: [
+        { staff: 'จ่าเอกเกียรติศักดิ์ เพ็ญเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายศุภมงคล ธรรมพิทักษ์', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'นายอนุชิต ดวงเนตร', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายอรรถชัย สุทธิรัตน์', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'นายวุฒิชาติ เชื้อโชติ', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายกล้าหาญ พรพรม', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'นายชัยสิทธิ์ วงษ์วิชัย', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายวิทยา ฝางคำ', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'นายวัตรจิระ ใสขาว', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'จ.ส.ท.มานิต ทองดวง', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'จ.ส.อ.เกียรติพล หาทรัพย์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายสิงหา ชุมชัย', inspector: 'นายชาญชัย อักโข' },
+        { staff: 'นายทศพล โลมรัตน์', inspector: 'นายวุฒิศักดิ์ บุตรสิงห์' },
+        { staff: 'นายวีระวัฒน์ จันทรคล', inspector: 'นายชาญชัย อักโข' }
+    ]
+};
 
 // ข้อมูลตารางเวรตามคำสั่งแต่งตั้งจริง ประจำเดือน พฤศจิกายน ๒๕๖๙ (อบต.ฝางคำ)
 const ROSTER_NOV_2569 = {
@@ -409,13 +488,22 @@ const DEFAULT_SETTINGS = {
 
 const INITIAL_ATTACHED_PDFS = [
     {
+        id: 'pdf-dec-2569',
+        name: 'คำสั่ง_อบต_ฝางคำ_แต่งตั้งเวรยาม_ธันวาคม_๒๕๖๙.pdf',
+        size: '562 KB',
+        uploadDate: '๑ ธ.ค. ๒๕๖๙ ๐๙:๓๐ น.',
+        uploader: 'นายชาญชัย อักโข (หน.สำนักปลัด)',
+        note: 'คำสั่งแต่งตั้งผู้อยู่เวรยามและผู้ตรวจเวรยาม ประจำเดือน ธันวาคม ๒๕๖๙ อย่างเป็นทางการ ฉบับลงนามจริง',
+        isDefault: true
+    },
+    {
         id: 'pdf-nov-2569',
         name: 'คำสั่ง_อบต_ฝางคำ_แต่งตั้งเวรยาม_พฤศจิกายน_๒๕๖๙.pdf',
         size: '548 KB',
         uploadDate: '๑ พ.ย. ๒๕๖๙ ๐๙:๓๐ น.',
         uploader: 'นายชาญชัย อักโข (หน.สำนักปลัด)',
         note: 'คำสั่งแต่งตั้งผู้อยู่เวรยามและผู้ตรวจเวรยาม ประจำเดือน พฤศจิกายน ๒๕๖๙ อย่างเป็นทางการ ฉบับลงนามจริง',
-        isDefault: true
+        isDefault: false
     }
 ];
 
@@ -735,7 +823,7 @@ let appState = {
     currentLoginTab: 'login', // 'login', 'change_pwd', 'directory'
     currentCategory: 'all',
     currentTab: 'dashboard', // เริ่มต้นที่หน้า Dashboard เสมอ!
-    selectedMonth: new Date().getMonth(), // เดือนปัจจุบันตามเวลาจริง (ต.ค. = 9, พ.ย. = 10)
+    selectedMonth: 11, // เดือนธันวาคม ๒๕๖๙ (เดือนหน้า) เป็นค่าเริ่มต้นตามคำสั่งแต่งตั้งใหม่
     selectedYear: new Date().getFullYear(),
     schedules: [],
     todayCheckins: getSavedCheckins(),
@@ -1264,11 +1352,12 @@ function buildNovember2569Schedules() {
     const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate(); // คำนวณจำนวนวันตามเดือนและปีจริง (28, 29, 30, 31 วัน)
     const isOct2569 = (targetYear === 2026 && targetMonth === 9);
     const isNov2569 = (targetYear === 2026 && targetMonth === 10);
+    const isDec2569 = (targetYear === 2026 && targetMonth === 11);
     const customRoster = getCustomRoster();
 
     // ชุดเจ้าหน้าที่ผลัดกลางวัน 5 ชุด (หมุนเวียนวันหยุดเสาร์-อาทิตย์)
     const DAY_SHIFT_TEAMS = [
-        { staff: ['นางสาวอำพร ทองสวัสดิ์', 'นางสาวธิดาลักษณ์ โสแก้ว', 'นางต้องตาประภา โพธิ์งาม'], inspector: 'นางวาสนา สินทรัพย์' },
+        { staff: ['นางสาวอำพร ทองสวัสดิ์', 'นางสาวธิตาลักษณ์ โสแก้ว', 'นางต้องตาประภา โพธิ์งาม'], inspector: 'นางวาสนา สินทรัพย์' },
         { staff: ['นางสาวบีนา เหล็กกล้า', 'นางสาวปภาดา ประดับ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
         { staff: ['นางสาวนิภาพร เที่ยงตรง', 'นางสาวนิตยา ชุมชัย'], inspector: 'นางวาสนา สินทรัพย์' },
         { staff: ['นางรัชนี สร้อยคำ', 'นางสาวมาสศุภา ดวงคำ'], inspector: 'นางอรุณรัตน์ บุญกอ' },
@@ -1342,8 +1431,44 @@ function buildNovember2569Schedules() {
                     isHoliday: isHoliday
                 };
             }
+        } else if (isDec2569) {
+            // 3. เดือน ธ.ค. ๒๕๖๙: คำสั่งแต่งตั้งทางการประจำเดือน ธันวาคม ๒๕๖๙ (31 วัน)
+            // วันหยุดราชการในเดือน ธ.ค. 2569: 5 (วันพ่อ), 6 (อาทิตย์), 7 (ชดเชยวันพ่อ), 10 (วันรัฐธรรมนูญ), 12, 13, 19, 20, 26, 27, 31 (วันสิ้นปี)
+            if (day === 5 || day === 6 || day === 7 || day === 10 || day === 12 || day === 13 || day === 19 || day === 20 || day === 26 || day === 27 || day === 31) {
+                isHoliday = true;
+            }
+
+            if (ROSTER_DEC_2569.day && ROSTER_DEC_2569.day[day]) {
+                dayDuty = {
+                    shift: 'day',
+                    shiftName: 'กะกลางวัน (๐๘.๐๐ - ๑๖.๓๐ น.)',
+                    staff: [...ROSTER_DEC_2569.day[day].staff],
+                    inspector: ROSTER_DEC_2569.day[day].inspector,
+                    isHoliday: true
+                };
+            }
+
+            if (ROSTER_DEC_2569.night && ROSTER_DEC_2569.night[day]) {
+                nightDuty = {
+                    shift: 'night',
+                    shiftName: 'กะกลางคืน (๑๖.๓๐ - ๐๘.๐๐ น.)',
+                    staff: [ROSTER_DEC_2569.night[day].staff],
+                    inspector: ROSTER_DEC_2569.night[day].inspector,
+                    isHoliday: isHoliday
+                };
+            } else if (ROSTER_DEC_2569.nightCycle) {
+                const nightIdx = (day - 1) % ROSTER_DEC_2569.nightCycle.length;
+                const nightItem = ROSTER_DEC_2569.nightCycle[nightIdx];
+                nightDuty = {
+                    shift: 'night',
+                    shiftName: 'กะกลางคืน (๑๖.๓๐ - ๐๘.๐๐ น.)',
+                    staff: [nightItem.staff],
+                    inspector: nightItem.inspector,
+                    isHoliday: isHoliday
+                };
+            }
         } else {
-            // 3. เดือนอื่นๆ: คำนวณหมุนเวียนอัตโนมัติตามระเบียบ อบต.ฝางคำ
+            // 4. เดือนอื่นๆ: คำนวณหมุนเวียนอัตโนมัติตามระเบียบ อบต.ฝางคำ
             if (isWeekend) {
                 const team = DAY_SHIFT_TEAMS[weekendCount % DAY_SHIFT_TEAMS.length];
                 dayDuty = {
@@ -1356,7 +1481,7 @@ function buildNovember2569Schedules() {
                 weekendCount++;
             }
 
-            const cycle = ROSTER_NOV_2569.nightCycle;
+            const cycle = ROSTER_DEC_2569.nightCycle;
             const nightIdx = (day - 1) % cycle.length;
             const nightItem = cycle[nightIdx];
             const inspector = (day % 2 === 1) ? 'นายวุฒิศักดิ์ บุตรสิงห์' : 'นายชาญชัย อักโข';
@@ -1396,6 +1521,7 @@ function buildNovember2569Schedules() {
     return schedules;
 }
 const buildOctober2569Schedules = buildNovember2569Schedules;
+const buildDecember2569Schedules = buildNovember2569Schedules;
 
 // -------------------------------------------------------------
 // ระบบสลับหน้าเว็บ (Tab Navigation)
@@ -2038,15 +2164,19 @@ function openEditRosterModal(day) {
 
     // Populate day select options (1-31) if needed
     const daySelect = document.getElementById('edit-roster-day-select');
-    if (daySelect && daySelect.options.length < 30) {
+    if (daySelect) {
+        const targetYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
+        const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
+        const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
         daySelect.innerHTML = '';
-        for (let d = 1; d <= 30; d++) {
-            const dateObj = new Date(2026, 10, d);
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dateObj = new Date(targetYear, targetMonth, d);
             const dayName = THAI_DAY_NAMES[dateObj.getDay()];
-            const isHoliday = (dateObj.getDay() === 0 || dateObj.getDay() === 6);
+            const sched = (appState.schedules && appState.schedules[d - 1]) ? appState.schedules[d - 1] : null;
+            const isHoliday = sched ? sched.isHoliday : (dateObj.getDay() === 0 || dateObj.getDay() === 6);
             const opt = document.createElement('option');
             opt.value = d;
-            opt.textContent = `วันที่ ${d} พฤศจิกายน ๒๕๖๙ (${dayName}${isHoliday ? ' - วันหยุด' : ''})`;
+            opt.textContent = `วันที่ ${d} ${THAI_MONTH_NAMES[targetMonth]} ๒๕${toThaiNum((targetYear + 543) % 100)} (${dayName}${isHoliday ? ' - วันหยุด' : ''})`;
             daySelect.appendChild(opt);
         }
     }
@@ -2803,9 +2933,12 @@ function renderCheckinTab() {
         }
 
         if (hintEl) {
+            const mName = THAI_MONTH_NAMES[appState.selectedMonth];
+            const mShort = THAI_MONTH_SHORT[appState.selectedMonth];
+            const yThai = appState.selectedYear + 543;
             hintEl.innerText = isOvernightDuty
-                ? `ระบบตรวจพบการเข้าเวรกะกลางคืนเมื่อวานของท่าน (วันที่ ${toThaiNum(targetDuty.day)} พ.ย.) และเปิดให้ลงเวลาออกเวรเช้าวันนี้`
-                : `ระบบตรวจพบตารางเวรตรงตามคำสั่งแต่งตั้งประจำเดือน พฤศจิกายน ๒๕๖๙`;
+                ? `ระบบตรวจพบการเข้าเวรกะกลางคืนเมื่อวานของท่าน (วันที่ ${toThaiNum(targetDuty.day)} ${mShort}) และเปิดให้ลงเวลาออกเวรเช้าวันนี้`
+                : `ระบบตรวจพบตารางเวรตรงตามคำสั่งแต่งตั้งประจำเดือน ${mName} ๒๕${toThaiNum(yThai % 100)}`;
         }
 
         // จัดการโหมด เข้าเวร/ออกเวร อัตโนมัติ
@@ -2953,7 +3086,7 @@ function renderUserDutyScheduleList(user, duties, currentDay) {
                     </div>
                     <div>
                         <div class="flex items-center space-x-2">
-                            <span class="font-bold text-sm text-slate-900">${d.dayOfWeekName}ที่ ${toThaiNum(d.day)} พฤศจิกายน ๒๕๖๙</span>
+                            <span class="font-bold text-sm text-slate-900">${d.dayOfWeekName}ที่ ${toThaiNum(d.day)} ${THAI_MONTH_NAMES[appState.selectedMonth]} ๒๕${toThaiNum((appState.selectedYear + 543) % 100)}</span>
                             ${statusBadge}
                         </div>
                         <div class="text-xs text-slate-500 mt-0.5">
@@ -3795,7 +3928,7 @@ function renderPrintDocument() {
             rowsHtml += `
                 <tr class="border-b border-black">
                     <td class="border border-black py-1.5 px-1 text-center">${rowIdx++}</td>
-                    <td class="border border-black py-1.5 px-2 text-center">${s.day} พ.ย. ๖๙</td>
+                    <td class="border border-black py-1.5 px-2 text-center">${s.day} ${THAI_MONTH_SHORT[appState.selectedMonth]} ${String(appState.selectedYear + 543).slice(-2)}</td>
                     <td class="border border-black py-1.5 px-2 text-center">กลางวัน (08.00-16.30)</td>
                     <td class="border border-black py-1.5 px-2">${s.dayDuty.staff.join('<br>')}</td>
                     <td class="border border-black py-1.5 px-2 text-center">พนักงานส่วนตำบล</td>
@@ -3809,7 +3942,7 @@ function renderPrintDocument() {
         rowsHtml += `
             <tr class="border-b border-black">
                 <td class="border border-black py-1.5 px-1 text-center">${rowIdx++}</td>
-                <td class="border border-black py-1.5 px-2 text-center">${s.day} พ.ย. ๖๙</td>
+                <td class="border border-black py-1.5 px-2 text-center">${s.day} ${THAI_MONTH_SHORT[appState.selectedMonth]} ${String(appState.selectedYear + 543).slice(-2)}</td>
                 <td class="border border-black py-1.5 px-2 text-center">กลางคืน (16.30-08.00)</td>
                 <td class="border border-black py-1.5 px-2">${s.nightDuty.staff[0]}</td>
                 <td class="border border-black py-1.5 px-2 text-center">พนักงานส่วนตำบล</td>
@@ -3835,10 +3968,10 @@ function printOfficialOrderDocument() {
                 <div style="font-size: 38pt; line-height: 1;">🦅</div>
                 <h2 style="font-size: 17pt; font-weight: bold; margin: 8px 0 2px 0;">คำสั่งองค์การบริหารส่วนตำบลฝางคำ</h2>
                 <h3 style="font-size: 14pt; font-weight: normal; margin: 2px 0;">ที่ ......... / ๒๕๖๙</h3>
-                <h3 style="font-size: 15pt; font-weight: bold; margin: 4px 0 10px 0;">เรื่อง แต่งตั้งเจ้าหน้าที่อยู่เวรรักษาการณ์สถานที่ราชการ ประจำเดือน พฤศจิกายน ๒๕๖๙</h3>
+                <h3 style="font-size: 15pt; font-weight: bold; margin: 4px 0 10px 0;">เรื่อง แต่งตั้งเจ้าหน้าที่อยู่เวรรักษาการณ์สถานที่ราชการ ประจำเดือน ${THAI_MONTH_NAMES[appState.selectedMonth]} ๒๕${toThaiNum((appState.selectedYear + 543) % 100)}</h3>
             </div>
             <p style="font-size: 12pt; text-indent: 2.5em; line-height: 1.6; text-align: justify; margin-bottom: 15px;">
-                เพื่อรักษาความปลอดภัยสถานที่ราชการและความสงบเรียบร้อยของที่ทำการองค์การบริหารส่วนตำบลฝางคำ อำเภอสิรินธร จังหวัดอุบลราชธานี จึงแต่งตั้งข้าราชการและพนักงานส่วนตำบลอยู่เวรรักษาการณ์สถานที่ราชการ ประจำผลัดเวรกลางวัน (หญิง) และผลัดเวรกลางคืน (ชาย) พร้อมทั้งแต่งตั้งผู้ตรวจเวร ประจำเดือน พฤศจิกายน พ.ศ. ๒๕๖๙ ดังมีรายนามต่อไปนี้
+                เพื่อรักษาความปลอดภัยสถานที่ราชการและความสงบเรียบร้อยของที่ทำการองค์การบริหารส่วนตำบลฝางคำ อำเภอสิรินธร จังหวัดอุบลราชธานี จึงแต่งตั้งข้าราชการและพนักงานส่วนตำบลอยู่เวรรักษาการณ์สถานที่ราชการ ประจำผลัดเวรกลางวัน (หญิง) และผลัดเวรกลางคืน (ชาย) พร้อมทั้งแต่งตั้งผู้ตรวจเวร ประจำเดือน ${THAI_MONTH_NAMES[appState.selectedMonth]} พ.ศ. ๒๕${toThaiNum((appState.selectedYear + 543) % 100)} ดังมีรายนามต่อไปนี้
             </p>
             <table class="print-table" style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
                 <thead>
@@ -4143,8 +4276,11 @@ function renderAttendanceReport() {
     if (badgeCountEl) badgeCountEl.textContent = `${filteredItems.length} รายการ`;
 
     if (appState.reportPeriodMode === 'month') {
-        if (titleEl) titleEl.textContent = 'รายงานสรุปการลงเวลาเวรยาม ประจำเดือน พฤศจิกายน ๒๕๖๙';
-        if (subTitleEl) subTitleEl.textContent = 'ภาพรวมผลการปฏิบัติหน้าที่ทั้ง ๓๐ วัน ณ ที่ทำการ อบต.ฝางคำ';
+        const curMName = THAI_MONTH_NAMES[appState.selectedMonth];
+        const curYThai = appState.selectedYear + 543;
+        const totalMonthDays = new Date(appState.selectedYear, appState.selectedMonth + 1, 0).getDate();
+        if (titleEl) titleEl.textContent = `รายงานสรุปการลงเวลาเวรยาม ประจำเดือน ${curMName} ๒๕${toThaiNum(curYThai % 100)}`;
+        if (subTitleEl) subTitleEl.textContent = `ภาพรวมผลการปฏิบัติหน้าที่ทั้ง ${toThaiNum(totalMonthDays)} วัน ณ ที่ทำการ อบต.ฝางคำ`;
     } else {
         const thaiDate = getThaiDateLabel(appState.reportSelectedDay || 3);
         if (titleEl) titleEl.textContent = `รายงานการลงเวลาเวรยาม ประจำ${thaiDate}`;
@@ -4236,9 +4372,12 @@ function printAttendanceReportPDF() {
     const { allItems, filteredItems } = getFilteredAttendanceList();
     const periodMode = appState.reportPeriodMode;
     const selectedDay = appState.reportSelectedDay || 3;
+    const curMName = THAI_MONTH_NAMES[appState.selectedMonth];
+    const curYThai = appState.selectedYear + 543;
+    const totalMonthDays = new Date(appState.selectedYear, appState.selectedMonth + 1, 0).getDate();
     const thaiPeriod = (periodMode === 'day')
-        ? `ประจำวันที่ ${toThaiNumerals(selectedDay)} เดือนพฤศจิกายน พ.ศ. ๒๕๖๙ (${getThaiDateLabel(selectedDay)})`
-        : `ประจำเดือนพฤศจิกายน พ.ศ. ๒๕๖๙ (ระหว่างวันที่ ๑ - ๓๐ พฤศจิกายน ๒๕๖๙)`;
+        ? `ประจำวันที่ ${toThaiNumerals(selectedDay)} เดือน${curMName} พ.ศ. ${curYThai} (${getThaiDateLabel(selectedDay)})`
+        : `ประจำเดือน${curMName} พ.ศ. ${curYThai} (ระหว่างวันที่ ๑ - ${toThaiNum(totalMonthDays)} ${curMName} ${curYThai})`;
 
     // Calculate metrics
     let checkedIn = 0;
