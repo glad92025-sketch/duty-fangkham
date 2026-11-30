@@ -3747,16 +3747,22 @@ function populateLineShareDayOptions(selectedDay) {
     const select = document.getElementById('line-share-day-select');
     if (!select) return;
 
+    const now = new Date();
+    const targetYear = appState.selectedYear || now.getFullYear();
+    const targetMonth = (appState.selectedMonth !== undefined) ? appState.selectedMonth : now.getMonth();
+    const maxDays = new Date(targetYear, targetMonth + 1, 0).getDate();
+    const isCurrentRealMonth = (now.getFullYear() === targetYear && now.getMonth() === targetMonth);
+
     const realToday = getRealTodayDay();
     const currentSysDay = appState.currentSystemDay || realToday;
-    const tomorrow = Math.min(realToday + 1, 31);
+    const tomorrow = isCurrentRealMonth ? Math.min(realToday + 1, maxDays) : -1;
 
     let html = '';
-    for (let d = 1; d <= 31; d++) {
+    for (let d = 1; d <= maxDays; d++) {
         const sched = appState.schedules.find(s => s.day === d);
         let tag = '';
-        if (d === currentSysDay) tag = ' ★ (วันนี้)';
-        else if (d === tomorrow) tag = ' (พรุ่งนี้)';
+        if (isCurrentRealMonth && d === currentSysDay) tag = ' ★ (วันนี้)';
+        else if (isCurrentRealMonth && d === tomorrow) tag = ' (พรุ่งนี้)';
         
         let shiftTag = '';
         if (sched && sched.dayDuty) {
@@ -3772,8 +3778,10 @@ function populateLineShareDayOptions(selectedDay) {
 }
 
 function changeLineShareDay(dayVal, autoCopy = true) {
+    const now = new Date();
+    const maxDays = new Date(appState.selectedYear || now.getFullYear(), (appState.selectedMonth !== undefined ? appState.selectedMonth : now.getMonth()) + 1, 0).getDate();
     const day = parseInt(dayVal, 10);
-    if (isNaN(day) || day < 1 || day > 31) return;
+    if (isNaN(day) || day < 1 || day > maxDays) return;
 
     currentShareDay = day;
     populateLineShareDayOptions(currentShareDay);
@@ -4208,20 +4216,27 @@ function initReportTab() {
     const select = document.getElementById('report-select-day');
     if (!select) return;
 
-    if (!appState.reportSelectedDay) {
-        appState.reportSelectedDay = appState.currentSystemDay || getRealTodayDay() || 1;
+    const now = new Date();
+    const targetYear = appState.selectedYear || now.getFullYear();
+    const targetMonth = (appState.selectedMonth !== undefined) ? appState.selectedMonth : now.getMonth();
+    const maxDays = new Date(targetYear, targetMonth + 1, 0).getDate();
+    const mShort = THAI_MONTH_SHORT[targetMonth];
+    const yThai = toThaiNum(targetYear + 543);
+
+    if (!appState.reportSelectedDay || appState.reportSelectedDay > maxDays) {
+        appState.reportSelectedDay = Math.min(appState.currentSystemDay || getRealTodayDay() || 1, maxDays);
     }
 
     let optionsHtml = '';
     const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-    for (let d = 1; d <= 30; d++) {
-        const dateObj = new Date(2026, 10, d);
+    for (let d = 1; d <= maxDays; d++) {
+        const dateObj = new Date(targetYear, targetMonth, d);
         const dayOfWeek = dateObj.getDay();
-        const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
-        const isHoliday = isWeekend;
+        const sched = appState.schedules.find(s => s.day === d);
+        const isHoliday = sched ? sched.isHoliday : (dayOfWeek === 0 || dayOfWeek === 6);
         const holidayTag = isHoliday ? ' [วันหยุดราชการ]' : '';
         const selected = (d === appState.reportSelectedDay) ? 'selected' : '';
-        optionsHtml += `<option value="${d}" ${selected}>${thaiDays[dayOfWeek]}ที่ ${d} พ.ย. ๒๕๖๙${holidayTag}</option>`;
+        optionsHtml += `<option value="${d}" ${selected}>${thaiDays[dayOfWeek]}ที่ ${d} ${mShort} ${yThai}${holidayTag}</option>`;
     }
     select.innerHTML = optionsHtml;
 }
@@ -4246,9 +4261,11 @@ function setReportPeriodMode(mode) {
 }
 
 function changeReportDay(offset) {
-    let day = (appState.reportSelectedDay || 3) + offset;
+    const now = new Date();
+    const maxDays = new Date(appState.selectedYear || now.getFullYear(), (appState.selectedMonth !== undefined ? appState.selectedMonth : now.getMonth()) + 1, 0).getDate();
+    let day = (appState.reportSelectedDay || 1) + offset;
     if (day < 1) day = 1;
-    if (day > 31) day = 31;
+    if (day > maxDays) day = maxDays;
     appState.reportSelectedDay = day;
 
     const select = document.getElementById('report-select-day');
@@ -4258,7 +4275,7 @@ function changeReportDay(offset) {
 }
 
 function setReportDayToday() {
-    const today = appState.currentSystemDay || getRealTodayDay() || 3;
+    const today = appState.currentSystemDay || getRealTodayDay() || 1;
     appState.reportSelectedDay = today;
     const select = document.getElementById('report-select-day');
     if (select) select.value = today;
@@ -4266,8 +4283,10 @@ function setReportDayToday() {
 }
 
 function onReportDayChange(val) {
+    const now = new Date();
+    const maxDays = new Date(appState.selectedYear || now.getFullYear(), (appState.selectedMonth !== undefined ? appState.selectedMonth : now.getMonth()) + 1, 0).getDate();
     const day = parseInt(val, 10);
-    if (!isNaN(day) && day >= 1 && day <= 31) {
+    if (!isNaN(day) && day >= 1 && day <= maxDays) {
         appState.reportSelectedDay = day;
         renderAttendanceReport();
     }
@@ -4478,7 +4497,7 @@ function renderAttendanceReport() {
             <tr class="hover:bg-slate-50/70 transition border-b border-slate-100">
                 <td class="py-3.5 px-3 text-center font-bold text-slate-400">${idx + 1}</td>
                 <td class="py-3.5 px-3 whitespace-nowrap">
-                    <div class="font-bold text-slate-800">${item.day} พ.ย. ๖๙</div>
+                    <div class="font-bold text-slate-800">${item.day} ${THAI_MONTH_SHORT[appState.selectedMonth]} ${toThaiNum((appState.selectedYear + 543) % 100)}</div>
                     <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.shiftBadge}">
                         ${item.shift === 'day' ? '☀️ กลางวัน' : '🌙 กลางคืน'}
                     </span>
@@ -4559,7 +4578,7 @@ function printAttendanceReportPDF() {
         tableRows += `
             <tr>
                 <td style="text-align: center;">${toThaiNumerals(idx + 1)}</td>
-                <td style="text-align: center;">${toThaiNumerals(item.day)} พ.ย. ๖๙</td>
+                <td style="text-align: center;">${toThaiNumerals(item.day)} ${THAI_MONTH_SHORT[appState.selectedMonth]} ${toThaiNumerals((appState.selectedYear + 543) % 100)}</td>
                 <td style="text-align: center;">${shiftLabel}</td>
                 <td style="font-weight: bold;">${item.staffName}</td>
                 <td>${item.position} (${item.dept})</td>
@@ -4672,7 +4691,7 @@ function exportAttendanceReportCSV() {
         const notes = item.record ? (item.record.notes || item.record.checkoutNotes || 'ปกติ') : '-';
         const cleanNotes = notes.replace(/"/g, '""').replace(/\n/g, ' ');
 
-        csvContent += `"${idx + 1}","${item.day} ต.ค. 2569","${item.shiftName}","${item.staffName}","${item.position}","${item.dept}","${item.statusLabel}","${inTime}","${outTime}","${item.inspector}","${cleanNotes}"\n`;
+        csvContent += `"${idx + 1}","${item.day} ${THAI_MONTH_SHORT[appState.selectedMonth]} ${appState.selectedYear + 543}","${item.shiftName}","${item.staffName}","${item.position}","${item.dept}","${item.statusLabel}","${inTime}","${outTime}","${item.inspector}","${cleanNotes}"\n`;
     });
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
