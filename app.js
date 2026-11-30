@@ -782,8 +782,8 @@ function toThaiNum(num) {
 
 // Helper คืนค่าสตริงวันที่มาตรฐาน YYYY-MM-DD
 function getDateStr(day) {
-    const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const m = String(((typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11) + 1).padStart(2, '0');
+    const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : new Date().getFullYear();
+    const m = String(((typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : new Date().getMonth()) + 1).padStart(2, '0');
     const d = String(day).padStart(2, '0');
     return `${y}-${m}-${d}`;
 }
@@ -791,8 +791,8 @@ function getDateStr(day) {
 // ฟังก์ชันหา "วันที่ตามเวลาจริงของเครื่อง" แบบอัตโนมัติ (1 - วันสุดท้ายของเดือน)
 function getRealTodayDay() {
     const now = new Date();
-    const selYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const selMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
+    const selYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : now.getFullYear();
+    const selMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : now.getMonth();
     const daysInMonth = new Date(selYear, selMonth + 1, 0).getDate();
     if (now.getFullYear() === selYear && now.getMonth() === selMonth) {
         return Math.min(Math.max(now.getDate(), 1), daysInMonth);
@@ -801,10 +801,24 @@ function getRealTodayDay() {
 }
 
 function getThaiDateLabel(day, formal = false) {
-    const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : 2026;
-    const m = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : 11;
+    const now = new Date();
+    const y = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : now.getFullYear();
+    const m = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : now.getMonth();
     const d = new Date(y, m, day);
     const dayName = THAI_DAY_NAMES[d.getDay()];
+    const mName = THAI_MONTH_NAMES[m];
+    const yThai = y + 543;
+    return formal
+        ? `${dayName}ที่ ${toThaiNum(day)} ${mName} ๒๕${toThaiNum(yThai % 100)}`
+        : `${dayName}ที่ ${day} ${mName} ${yThai}`;
+}
+
+function getRealNowDateLabel(formal = false) {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const day = now.getDate();
+    const dayName = THAI_DAY_NAMES[now.getDay()];
     const mName = THAI_MONTH_NAMES[m];
     const yThai = y + 543;
     return formal
@@ -823,7 +837,7 @@ let appState = {
     currentLoginTab: 'login', // 'login', 'change_pwd', 'directory'
     currentCategory: 'all',
     currentTab: 'dashboard', // เริ่มต้นที่หน้า Dashboard เสมอ!
-    selectedMonth: 11, // เดือนธันวาคม ๒๕๖๙ (เดือนหน้า) เป็นค่าเริ่มต้นตามคำสั่งแต่งตั้งใหม่
+    selectedMonth: new Date().getMonth(), // อิงเดือนปัจจุบันตามเวลาจริงของเครื่อง (เปลี่ยนเดือนอัตโนมัติเมื่อขึ้นเดือนใหม่)
     selectedYear: new Date().getFullYear(),
     schedules: [],
     todayCheckins: getSavedCheckins(),
@@ -842,7 +856,7 @@ let appState = {
     userLocation: { lat: 15.22852, lng: 104.38712, isWithin: true, distance: 35 },
     currentCheckinPhoto: null,
     reportPeriodMode: 'day', // 'day' (เฉพาะวัน) หรือ 'month' (สรุปทั้งเดือน)
-    reportSelectedDay: 1, // เริ่มต้นที่วันปัจจุบัน (1 พ.ย.)
+    reportSelectedDay: new Date().getDate(), // เริ่มต้นที่วันปัจจุบันตามเวลาจริง
     reportFilterShift: 'all', // 'all', 'day', 'night'
     reportFilterStatus: 'all', // 'all', 'completed', 'active', 'pending'
     reportSearchQuery: ''
@@ -2319,9 +2333,10 @@ function closeEditRosterModal() {
 }
 
 function navigateEditDay(delta) {
+    const maxDay = (appState.schedules && appState.schedules.length) ? appState.schedules.length : 30;
     let nextDay = currentEditingDay + delta;
-    if (nextDay < 1) nextDay = 31;
-    if (nextDay > 31) nextDay = 1;
+    if (nextDay < 1) nextDay = maxDay;
+    if (nextDay > maxDay) nextDay = 1;
     currentEditingDay = nextDay;
     loadEditFormDataForDay(currentEditingDay);
 }
@@ -2768,24 +2783,37 @@ function setSystemDay(day, isManual = true) {
 }
 
 function resetToRealtimeToday() {
+    const now = new Date();
+    appState.selectedYear = now.getFullYear();
+    appState.selectedMonth = now.getMonth();
+    appState.schedules = buildNovember2569Schedules(appState.selectedYear, appState.selectedMonth);
     appState.isRealtimeMode = true;
     const realDay = getRealTodayDay();
     setSystemDay(realDay, false);
-    showToast('กลับสู่เวลาจริง ✅', `ระบบกลับมาแสดงข้อมูลของ ${getThaiDateLabel(realDay)} ตามเวลาจริงเรียบร้อย`, 'success');
+    if (typeof renderCalendar === 'function') renderCalendar();
+    showToast('กลับสู่เวลาจริง ✅', `ระบบกลับมาแสดงข้อมูลของ ${getRealNowDateLabel()} ตามเวลาจริงเรียบร้อย`, 'success');
 }
 
 function updateDateBadges() {
+    const now = new Date();
     const today = appState.currentSystemDay || getRealTodayDay();
     const realToday = getRealTodayDay();
-    const isReal = (today === realToday && appState.isRealtimeMode);
+    const isCurrentRealMonth = (now.getFullYear() === appState.selectedYear && now.getMonth() === appState.selectedMonth);
+    const isReal = (isCurrentRealMonth && today === realToday && appState.isRealtimeMode);
+    const mShort = THAI_MONTH_SHORT[appState.selectedMonth] || '';
 
-    // 1. Header / Navbar
+    // 1. Header / Navbar (แสดงวันที่ปัจจุบันตามเวลาจริงของเครื่องเสมอ)
     const headerDate = document.getElementById('header-live-date');
     if (headerDate) {
-        headerDate.textContent = getThaiDateLabel(realToday);
+        headerDate.textContent = getRealNowDateLabel();
     }
 
-    // 2. Dashboard badge
+    // 2. Dashboard badge & sublabel
+    const dashMonthSublabel = document.getElementById('dash-month-sublabel');
+    if (dashMonthSublabel) {
+        dashMonthSublabel.textContent = `ตารางเวรประจำเดือน ${mShort}`;
+    }
+
     const dashTodayLabel = document.getElementById('dash-today-label');
     if (dashTodayLabel) {
         if (isReal) {
@@ -2793,7 +2821,7 @@ function updateDateBadges() {
             dashTodayLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-white mr-1.5 animate-pulse"></span> ${getThaiDateLabel(today)}`;
         } else {
             dashTodayLabel.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white shadow-xs';
-            dashTodayLabel.innerHTML = `⚠️ แสดงข้อมูลวันที่ ${today} ต.ค. (โหมดเลือกดู) <button type="button" onclick="resetToRealtimeToday()" class="ml-2 underline text-white font-bold hover:text-amber-100">↺ กลับสู่วันนี้</button>`;
+            dashTodayLabel.innerHTML = `⚠️ แสดงข้อมูลวันที่ ${today} ${mShort} (โหมดเลือกดู) <button type="button" onclick="resetToRealtimeToday()" class="ml-2 underline text-white font-bold hover:text-amber-100">↺ กลับสู่วันนี้</button>`;
         }
     }
 
@@ -2835,15 +2863,22 @@ function initCheckinDatePicker() {
     if (!picker) return;
 
     picker.innerHTML = '';
+    const now = new Date();
+    const targetYear = (typeof appState !== 'undefined' && appState.selectedYear) ? appState.selectedYear : now.getFullYear();
+    const targetMonth = (typeof appState !== 'undefined' && appState.selectedMonth !== undefined) ? appState.selectedMonth : now.getMonth();
+    const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+    const isCurrentRealMonth = (now.getFullYear() === targetYear && now.getMonth() === targetMonth);
     const realDay = getRealTodayDay();
+    const mShort = THAI_MONTH_SHORT[targetMonth];
+    const yThai = toThaiNum(targetYear + 543);
 
-    for (let day = 1; day <= 30; day++) {
-        const dObj = new Date(2026, 10, day);
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(targetYear, targetMonth, day);
         const dayName = THAI_DAY_NAMES[dObj.getDay()];
-        const isReal = (day === realDay);
+        const isReal = isCurrentRealMonth && (day === realDay);
         const opt = document.createElement('option');
         opt.value = String(day);
-        opt.textContent = `${day} พ.ย. ๒๕๖๙ (${dayName})${isReal ? ' ★ วันนี้' : ''}`;
+        opt.textContent = `${day} ${mShort} ${yThai} (${dayName})${isReal ? ' ★ วันนี้' : ''}`;
         if (day === (appState.currentSystemDay || realDay)) {
             opt.selected = true;
         }
@@ -5384,21 +5419,35 @@ function initializeApp() {
         switchTab(document.getElementById(`tab-${initialTab}`) ? initialTab : 'dashboard');
     }, 'switchTab');
 
-    // 6. นาฬิกา Real-time และระบบตรวจจับการข้ามวันอัตโนมัติ (Midnight Rollover)
-    let lastRolloverCheckDay = getRealTodayDay();
+    // 6. นาฬิกา Real-time และระบบตรวจจับการข้ามวัน/ข้ามเดือนอัตโนมัติ (Midnight Rollover)
+    const initNow = new Date();
+    let lastRolloverCheckDay = initNow.getDate();
+    let lastRolloverCheckMonth = initNow.getMonth();
+    let lastRolloverCheckYear = initNow.getFullYear();
 
     function checkMidnightRollover() {
-        const realDay = getRealTodayDay();
-        if (realDay !== lastRolloverCheckDay) {
+        const now = new Date();
+        const realDay = now.getDate();
+        const realMonth = now.getMonth();
+        const realYear = now.getFullYear();
+        if (realDay !== lastRolloverCheckDay || realMonth !== lastRolloverCheckMonth || realYear !== lastRolloverCheckYear) {
+            const monthChanged = (realMonth !== lastRolloverCheckMonth || realYear !== lastRolloverCheckYear);
             lastRolloverCheckDay = realDay;
+            lastRolloverCheckMonth = realMonth;
+            lastRolloverCheckYear = realYear;
             if (appState.isRealtimeMode) {
-                appState.currentSystemDay = realDay;
+                if (monthChanged) {
+                    appState.selectedYear = realYear;
+                    appState.selectedMonth = realMonth;
+                    appState.schedules = buildNovember2569Schedules(realYear, realMonth);
+                }
+                appState.currentSystemDay = getRealTodayDay();
                 initCheckinDatePicker();
                 renderDashboard();
                 renderCalendar();
                 renderCheckinTab();
                 updateDateBadges();
-                showToast('🔔 วันใหม่เริ่มต้นแล้ว', `ระบบอัปเดตตารางเวรเป็น ${getThaiDateLabel(realDay)} อัตโนมัติแล้ว`, 'info');
+                showToast('🔔 วันใหม่เริ่มต้นแล้ว', `ระบบอัปเดตตารางเวรเป็น ${getRealNowDateLabel()} อัตโนมัติแล้ว`, 'info');
             }
         }
     }
@@ -5418,7 +5467,7 @@ function initializeApp() {
 
         const headerDate = document.getElementById('header-live-date');
         if (headerDate) {
-            headerDate.textContent = getThaiDateLabel(now.getDate());
+            headerDate.textContent = getRealNowDateLabel();
         }
 
         checkMidnightRollover();
