@@ -1954,11 +1954,6 @@ function renderCalendar() {
             </div>
         `;
 
-        let customTagHtml = '';
-        if (item.isCustomized) {
-            customTagHtml = '<span class="text-[9px] px-1.5 py-0.2 rounded-md bg-purple-100 text-purple-700 font-bold ml-1 border border-purple-200" title="มีการปรับปรุงเวร">✏️ แก้</span>';
-        }
-
         const isWeekendDay = (item.dayOfWeek === 0 || item.dayOfWeek === 6);
         const dayNumColor = isToday ? 'text-white' : (isWeekendDay || item.isHoliday ? 'text-rose-600' : 'text-slate-800');
         const dayBadgeBg = isToday ? 'bg-emerald-600 px-2 py-0.5 rounded-full shadow-xs' : '';
@@ -1970,16 +1965,11 @@ function renderCalendar() {
                         <span class="text-xs font-black ${dayNumColor} ${dayBadgeBg}">
                             ${item.day} ${isToday ? 'วันนี้' : ''}
                         </span>
-                        ${customTagHtml}
                     </div>
                     ${item.isHoliday ? '<span class="text-[9px] px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 font-extrabold border border-rose-200/80">หยุด</span>' : ''}
                 </div>
                 ${dayDutyHtml}
                 ${nightDutyHtml}
-            </div>
-            <div class="text-[9.5px] text-slate-400 mt-1.5 pt-1 border-t border-slate-100 flex items-center justify-between truncate">
-                <span class="truncate">👮 ตรวจ: ${item.dayDuty ? item.dayDuty.inspector.split(' ')[0] : item.nightDuty.inspector.split(' ')[0]}</span>
-                <span class="text-slate-300 text-[10px]">›</span>
             </div>
         `;
 
@@ -2056,7 +2046,6 @@ function renderCalendarListView() {
                         <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
                             <span>วัน${dayOfWeekName}ที่ ${toThaiNum(item.day)} ${THAI_MONTH_NAMES[targetMonth]}</span>
                             ${isToday ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">วันนี้</span>' : ''}
-                            ${item.isCustomized ? '<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-700 font-bold border border-purple-200">ปรับแก้</span>' : ''}
                         </div>
                     </div>
                 </div>
@@ -2223,13 +2212,11 @@ function openDayDetailModal(day) {
     }
 
     if (sched.isCustomized) {
-        if (customTagEl) customTagEl.classList.remove('hidden');
         if (customReasonBox && customReasonText) {
             customReasonBox.classList.remove('hidden');
             customReasonText.textContent = sched.customReason || 'คำสั่งปรับเปลี่ยนเวรปฏิบัติหน้าที่เฉพาะกรณี';
         }
     } else {
-        if (customTagEl) customTagEl.classList.add('hidden');
         if (customReasonBox) customReasonBox.classList.add('hidden');
     }
 
